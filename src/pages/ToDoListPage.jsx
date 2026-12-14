@@ -38,6 +38,20 @@ export const ToDoListPage = () => {
         console.log(storage)
     };
 
+    const handleClickEliminar = (id) => {
+
+        const newAction = {
+            type: 'Eliminar tarea',
+            payload: {
+                id
+            }
+        }
+
+        dispatch(newAction)
+
+
+    }
+
     return (
         <>
             <h1>Practica ToDoList</h1>
@@ -47,11 +61,13 @@ export const ToDoListPage = () => {
                 <ul>
                     {tareasState.map(({ id, tarea, description }) => {
                         return (
-                            <>
-                                <Tarea key={id} tarea={tarea} description={description} />
-                                <Boton />
+                            <div key={id}>
 
-                            </>
+                                <Tarea tarea={tarea} description={description} />
+                                <Boton  name = {'name'}/>
+                                <Boton id = {id} handleClickEliminar = {handleClickEliminar}/>
+                                
+                            </div>
                         )
                     })}
                 </ul>

@@ -1,7 +1,11 @@
-export const Boton = () => {
+export const Boton = ({id, handleClickEliminar}) => {
+  const handleClick = () => {
+    handleClickEliminar(id)
+  }
+
   return (
     <>
-      <button></button>
+      <button onClick={handleClick}>Eliminar</button>
     
     </>
   )
