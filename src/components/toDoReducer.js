@@ -8,6 +8,17 @@ export const toDoReducer = (state = [], action) => {
         return state.filter((tarea) => {
             return tarea.id !== action.payload.id
         })
+
+        case 'Cambiar tarea' :
+            return state.map((tarea) => {
+                if (tarea.id === action.payload.id) {
+                    return {...tarea, done: !tarea.done};
+                }
+                return tarea;
+            });
+
+        default:
+            return state;
     }
 
 

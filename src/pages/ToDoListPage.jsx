@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useReducer, useEffect } from "react";
 import { Formulario } from "../components/Formulario";
 import { toDoReducer } from "../components/toDoReducer";
 import { Tarea } from "../components/Tarea";
@@ -6,36 +6,36 @@ import { Boton } from "../components/Boton";
 
 let storage = []
 
+const STORAGE_TAREAS = "tareas";
+
 export const ToDoListPage = () => {
 
     const init = () => {
-        return storage
+        return JSON.parse(localStorage.getItem(STORAGE_TAREAS)) || [];
     }
 
     const [tareasState, dispatch] = useReducer(toDoReducer, [], init)
 
+    useEffect(() => {
+        localStorage.setItem(STORAGE_TAREAS, JSON.stringify(tareasState));
+    }, [tareasState]);
+
     const handleFormData = (tarea, description) => {
-        // console.log(tarea);
-        // console.log(description);
         if (!tarea) {
             return
         }
-
 
         const action = {
             type: 'Crear tarea',
             payload: {
                 id: Date.now(),
                 tarea,
-                description
+                description,
+                done: false
             }
         }
 
         dispatch(action)
-
-        storage = tareasState
-
-        console.log(storage)
     };
 
     const handleClickEliminar = (id) => {
@@ -48,9 +48,18 @@ export const ToDoListPage = () => {
         }
 
         dispatch(newAction)
-
-
     }
+
+    const handleClickDone = (id) => {
+        const newAction = {
+            type: 'Cambiar tarea',
+            payload: {
+                id
+            }
+        }
+
+        dispatch(newAction);
+    };
 
     return (
         <>
@@ -59,13 +68,13 @@ export const ToDoListPage = () => {
                 <Formulario dataCallback={handleFormData} />
                 {/*componente tareas*/}
                 <ul>
-                    {tareasState.map(({ id, tarea, description }) => {
+                    {tareasState.map(({ id, tarea, description, done }) => {
                         return (
                             <div key={id}>
 
-                                <Tarea tarea={tarea} description={description} />
-                                <Boton  name = {'name'}/>
-                                <Boton id = {id} handleClickEliminar = {handleClickEliminar}/>
+                                <Tarea tarea={tarea} description={description} done={done} />
+                                <Boton name = {done ? "Finalizado" : "Pendiente"} id = {id} className = {done ? "boton-finalizado" : "boton-pendiente"} handleClickCallback = {handleClickDone}/>
+                                <Boton name = {"Eliminar"} id = {id} className = {"boton-eliminar"} handleClickCallback = {handleClickEliminar}/>
                                 
                             </div>
                         )

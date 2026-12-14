@@ -1,0 +1,14 @@
+.boton-eliminar {
+    background-color: red;
+    color: white;
+}
+
+.boton-finalizado {
+    background-color: black;
+    color: white;
+}
+
+.boton-pendiente {
+    background-color: green;
+    color: white;
+}

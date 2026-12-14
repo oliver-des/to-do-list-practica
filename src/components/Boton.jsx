@@ -1,12 +1,13 @@
-export const Boton = ({id, handleClickEliminar}) => {
+import "./Boton.css"
+
+export const Boton = ({name, id, className, handleClickCallback}) => {
   const handleClick = () => {
-    handleClickEliminar(id)
+    handleClickCallback(id)
   }
 
   return (
     <>
-      <button onClick={handleClick}>Eliminar</button>
-    
+      <button className={className} onClick={handleClick}>{name}</button>
     </>
   )
 }
