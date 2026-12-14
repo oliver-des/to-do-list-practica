@@ -1,8 +1,10 @@
 import { useReducer } from "react";
 import { Formulario } from "../components/Formulario";
-import { toDoReducer } from "../components/todoreduce";
+import { toDoReducer } from "../components/toDoReducer";
+import { Tarea } from "../components/Tarea";
+import { Boton } from "../components/Boton";
 
-const storage = []
+let storage = []
 
 export const ToDoListPage = () => {
 
@@ -15,7 +17,7 @@ export const ToDoListPage = () => {
     const handleFormData = (tarea, description) => {
         // console.log(tarea);
         // console.log(description);
-        if(!tarea) {
+        if (!tarea) {
             return
         }
 
@@ -23,7 +25,7 @@ export const ToDoListPage = () => {
         const action = {
             type: 'Crear tarea',
             payload: {
-                id: Date.now() ,
+                id: Date.now(),
                 tarea,
                 description
             }
@@ -31,15 +33,28 @@ export const ToDoListPage = () => {
 
         dispatch(action)
 
+        storage = tareasState
 
+        console.log(storage)
     };
 
     return (
         <>
             <h1>Practica ToDoList</h1>
             <div>
-                <Formulario dataCallback={handleFormData}/>
+                <Formulario dataCallback={handleFormData} />
                 {/*componente tareas*/}
+                <ul>
+                    {tareasState.map(({ id, tarea, description }) => {
+                        return (
+                            <>
+                                <Tarea key={id} tarea={tarea} description={description} />
+                                <Boton />
+
+                            </>
+                        )
+                    })}
+                </ul>
             </div>
         </>
     );
