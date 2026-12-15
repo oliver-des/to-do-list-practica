@@ -1,8 +1,8 @@
 import { useReducer, useEffect } from "react";
-import { Formulario } from "../components/Formulario";
-import { toDoReducer } from "../components/toDoReducer";
-import { Tarea } from "../components/Tarea";
-import { Boton } from "../components/Boton";
+import { Formulario } from "../components/Formulario/Formulario.jsx";
+import { toDoReducer } from "../hooks/toDoReducer.js";
+import { Tarea } from "../components/Tarea/Tarea.jsx";
+import { Boton } from "../components/Boton/Boton.jsx";
 
 let storage = []
 
